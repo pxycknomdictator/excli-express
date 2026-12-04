@@ -33,7 +33,7 @@ The CLI walks you through these choices:
 1. Project name
 2. Language: TypeScript or JavaScript
 3. Project mode: Development or Production
-4. Dev tools: Git, Vite+, Docker, Logger
+4. Dev tools: Git, Prettier, Docker, Logger
 5. Logger: Winston or Pino
 6. Database type: SQL or NoSQL
 7. Database: MySQL, MariaDB, SQLite, PostgreSQL, or MongoDB
@@ -104,7 +104,7 @@ Nginx, Caddy, and Traefik all support reverse proxying and load balancing. Caddy
 
 ```bash
 npm run dev           # Start development server
-npm run format        # Format code with Vite+
+npm run format        # Format code with Prettier
 npm run build         # Compile TypeScript (TS projects only)
 npm run db:up         # Start database services (development)
 npm run db:down       # Stop database services (development)

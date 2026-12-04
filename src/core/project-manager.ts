@@ -65,7 +65,7 @@ export async function createProject(config: ProjectConfig) {
             );
         }
 
-        if (config.devTools.includes("vite_plus")) {
+        if (config.devTools.includes("prettier")) {
             await fireShell(`${config.pkgManager} run format`, targetDir);
         }
 

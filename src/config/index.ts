@@ -47,10 +47,10 @@ export const tools: INTERACTIVE_PROMPTS[] = [
         hint: "Structured app logging",
     },
     {
-        label: "Vite+",
-        emoji: "⚡",
-        value: "vite_plus",
-        hint: "Unified build, lint, format, native hooks & testing",
+        label: "Prettier",
+        emoji: "✨",
+        value: "prettier",
+        hint: "Consistent code formatting",
     },
     {
         label: "Docker",
@@ -273,10 +273,8 @@ export const DIRECTORIES: string[] = [
 ];
 
 export const BASE_PACKAGES = ["express"];
-export const DEV_DEPENDENCIES = ["vite-plus", "supertest", "dotenv"];
 export const ADDITIONAL_PACKAGES = ["cors", "helmet", "express-rate-limit"];
 
-export const TS_DEV_DEPENDENCIES = ["@types/supertest"];
 export const TS_ADDITIONAL_PACKAGES = ["@types/cors"];
 export const TS_DEV_PACKAGES = [
     "tsc-alias",
@@ -316,12 +314,9 @@ export const jsScripts: ScriptConfig = {
     start: "node --env-file=.env src/main.js",
 };
 
-export const vitePlusScripts: ScriptConfig = {
-    test: "vp test",
-    lint: "vp lint",
-    check: "vp check",
-    format: "vp fmt",
-    "check:fix": "vp check --fix",
+export const prettierScripts: ScriptConfig = {
+    format: "prettier --write .",
+    "format:check": 'prettier --check "src/**/*.{ts,js,json}"',
 };
 
 export const drizzleScripts: ScriptConfig = {

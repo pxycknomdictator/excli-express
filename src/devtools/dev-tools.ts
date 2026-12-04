@@ -5,7 +5,7 @@ import { setupAuth } from "../auth";
 import { setupProxy } from "./proxy";
 import { setupRedis } from "./redis";
 import { setupDocker } from "./docker";
-import { setupVitePlus } from "./vite-plus";
+import { setupPrettier } from "./prettier";
 import { installPackages } from "../core";
 import type { ProjectConfig } from "../types";
 import { setupLogger } from "./logger";
@@ -23,7 +23,7 @@ export async function setupDevTools(config: ProjectConfig) {
         }
 
         await installPackages(config);
-        if (devTools.includes("vite_plus")) await setupVitePlus(config);
+        if (devTools.includes("prettier")) await setupPrettier(targetDir);
     } catch (error) {
         throw new Error(`failed to setup devTools: ${error}`);
     }

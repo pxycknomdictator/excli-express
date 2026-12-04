@@ -3,8 +3,6 @@ import {
     TS_DEV_PACKAGES,
     ADDITIONAL_PACKAGES,
     TS_ADDITIONAL_PACKAGES,
-    DEV_DEPENDENCIES,
-    TS_DEV_DEPENDENCIES,
 } from "../config";
 import type { CollectPackagesParams } from "../types";
 
@@ -16,9 +14,7 @@ export function collectPackages(config: CollectPackagesParams) {
 
     if (mode === "production") {
         packages.push(...ADDITIONAL_PACKAGES);
-        if (devTools.includes("vite_plus")) {
-            devPackages.push(...DEV_DEPENDENCIES);
-        }
+        if (devTools.includes("prettier")) devPackages.push("prettier");
     }
 
     if (language === "ts") {
@@ -27,9 +23,6 @@ export function collectPackages(config: CollectPackagesParams) {
 
     if (language === "ts" && mode === "production") {
         devPackages.push(...TS_ADDITIONAL_PACKAGES);
-        if (devTools.includes("vite_plus")) {
-            devPackages.push(...TS_DEV_DEPENDENCIES);
-        }
     }
 
     if (cache === "redis") packages.push("ioredis");

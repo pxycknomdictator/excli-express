@@ -3,7 +3,7 @@ export * from "./git";
 export * from "./dev-tools";
 export * from "./directories";
 export * from "./orms";
-export * from "./vite-plus";
+export * from "./prettier";
 export * from "./proxy";
 export * from "./redis";
 export * from "./logger";

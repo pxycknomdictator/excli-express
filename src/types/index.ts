@@ -2,7 +2,7 @@ export type Cache = "redis";
 export type Language = "ts" | "js";
 export type Mode = "development" | "production";
 export type Auth = "better-auth" | "clerk";
-export type DevTools = "docker" | "git" | "logger" | "vite_plus";
+export type DevTools = "docker" | "git" | "logger" | "prettier";
 export type Logger = "winston" | "pino";
 export type PackageManager = "npm" | "yarn" | "pnpm" | "bun";
 export type Database = "mysql" | "mariadb" | "sqlite" | "postgres" | "mongodb";
@@ -87,7 +87,6 @@ export type OrmParams = Pick<
     "language" | "database" | "databaseOrm" | "pkgManager" | "targetDir"
 >;
 
-export type VitePlusParams = Pick<ProjectConfig, "language" | "targetDir">;
 export type RedisParams = Pick<ProjectConfig, "language" | "targetDir">;
 export type LoggerParams = Pick<
     ProjectConfig,
