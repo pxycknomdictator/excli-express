@@ -10,13 +10,12 @@ import { CORS_OPTIONS, GLOBAL_LIMITER } from "./constant.js";
 import { errorHandler } from "./utils/global.js";
 
 const app = express();
-const limiter = rateLimit(GLOBAL_LIMITER);
 const fileRoute = dirname(fileURLToPath(import.meta.url));
 const staticAssets = join(fileRoute, "..", "public");
 
 app.set("trust proxy", 1);
 app.use(cors(CORS_OPTIONS));
-app.use(limiter);
+app.use(rateLimit(GLOBAL_LIMITER));
 app.use(helmet());
 app.use(express.static(staticAssets));
 app.use(express.json({ limit: "20mb" }));
