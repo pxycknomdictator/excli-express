@@ -339,7 +339,7 @@ export function getBetterAuthScripts(
     config: Pick<ProjectConfig, "language">,
 ): ScriptConfig {
     return {
-        "auth:generate": `auth generate --config src/lib/auth.${config.language} --output src/db/schemas.${config.language} --yes`,
+        "auth:schema": `auth generate --config src/lib/auth.${config.language} --output src/db/schemas.${config.language} --yes`,
     };
 }
 
