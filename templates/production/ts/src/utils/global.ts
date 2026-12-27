@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 
-export const globalErrorWrapper = (
+export const errorHandler = (
     error: Error,
     _req: Request,
     res: Response,

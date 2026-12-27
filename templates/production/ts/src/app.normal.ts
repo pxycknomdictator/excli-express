@@ -8,7 +8,7 @@ import type { Express } from "express";
 import { rateLimit } from "express-rate-limit";
 
 import { CORS_OPTIONS, GLOBAL_LIMITER } from "@/constant";
-import { globalErrorWrapper } from "@/utils/global";
+import { errorHandler } from "@/utils/global";
 
 const app: Express = express();
 const limiter = rateLimit(GLOBAL_LIMITER);
@@ -27,6 +27,6 @@ import { apiRouter } from "@/features/route";
 
 app.use("/", apiRouter);
 
-app.use(globalErrorWrapper);
+app.use(errorHandler);
 
 export { app };

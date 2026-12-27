@@ -8,7 +8,7 @@ import { rateLimit } from "express-rate-limit";
 
 import { auth } from "./lib/auth.js";
 import { CORS_OPTIONS, GLOBAL_LIMITER } from "./constant.js";
-import { globalErrorWrapper } from "./utils/global.js";
+import { errorHandler } from "./utils/global.js";
 import { toNodeHandler } from "better-auth/node";
 
 const app = express();
@@ -29,6 +29,6 @@ import { apiRouter } from "./features/route.js";
 
 app.use("/", apiRouter);
 
-app.use(globalErrorWrapper);
+app.use(errorHandler);
 
 export { app };

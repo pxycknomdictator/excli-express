@@ -8,7 +8,7 @@ import { rateLimit } from "express-rate-limit";
 
 import { clerkMiddleware } from "@clerk/express";
 import { CORS_OPTIONS, GLOBAL_LIMITER } from "./constant.js";
-import { globalErrorWrapper } from "./utils/global.js";
+import { errorHandler } from "./utils/global.js";
 
 const app = express();
 const limiter = rateLimit(GLOBAL_LIMITER);
@@ -28,6 +28,6 @@ import { apiRouter } from "./features/route.js";
 
 app.use("/", apiRouter);
 
-app.use(globalErrorWrapper);
+app.use(errorHandler);
 
 export { app };
