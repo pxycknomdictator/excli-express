@@ -8,16 +8,16 @@ import type { Express } from "express";
 import { rateLimit } from "express-rate-limit";
 
 import { clerkMiddleware } from "@clerk/express";
-import { corsOptions, globalLimiter } from "@/constant";
+import { CORS_OPTIONS, GLOBAL_LIMITER } from "@/constant";
 import { globalErrorWrapper } from "@/utils/global";
 
 const app: Express = express();
-const limiter = rateLimit(globalLimiter);
+const limiter = rateLimit(GLOBAL_LIMITER);
 const fileRoute = dirname(fileURLToPath(import.meta.url));
 const staticAssets = join(fileRoute, "..", "public");
 
 app.set("trust proxy", 1);
-app.use(cors(corsOptions));
+app.use(cors(CORS_OPTIONS));
 app.use(limiter);
 app.use(helmet());
 app.use(express.static(staticAssets));
