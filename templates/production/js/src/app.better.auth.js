@@ -1,15 +1,16 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import cors from "cors";
 import helmet from "helmet";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
+import { toNodeHandler } from "better-auth/node";
+
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
 import { auth } from "./lib/auth.js";
-import { CORS_OPTIONS, GLOBAL_LIMITER } from "./constant.js";
+import { apiRouter } from "./features/route.js";
 import { errorHandler } from "./utils/global.js";
-import { toNodeHandler } from "better-auth/node";
+import { CORS_OPTIONS, GLOBAL_LIMITER } from "./constant.js";
 
 const app = express();
 const fileRoute = dirname(fileURLToPath(import.meta.url));
@@ -23,8 +24,6 @@ app.use(express.static(staticAssets));
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ limit: "20mb", extended: true }));
 app.all("/api/auth/*splat", toNodeHandler(auth));
-
-import { apiRouter } from "./features/route.js";
 
 app.use("/", apiRouter);
 

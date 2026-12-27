@@ -1,15 +1,16 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import cors from "cors";
 import helmet from "helmet";
 import express from "express";
 import type { Express } from "express";
 import { rateLimit } from "express-rate-limit";
-
 import { clerkMiddleware } from "@clerk/express";
-import { CORS_OPTIONS, GLOBAL_LIMITER } from "@/constant";
+
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+import { apiRouter } from "@/features/route";
 import { errorHandler } from "@/utils/global";
+import { CORS_OPTIONS, GLOBAL_LIMITER } from "@/constant";
 
 const app: Express = express();
 const fileRoute = dirname(fileURLToPath(import.meta.url));
@@ -23,8 +24,6 @@ app.use(express.static(staticAssets));
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ limit: "20mb", extended: true }));
 app.use(clerkMiddleware());
-
-import { apiRouter } from "@/features/route";
 
 app.use("/", apiRouter);
 
