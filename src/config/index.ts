@@ -265,12 +265,7 @@ export const USES_OF_WEB_SERVER: INTERACTIVE_PROMPTS[] = [
     },
 ];
 
-export const DIRECTORIES: string[] = [
-    "middlewares",
-    "services",
-    "types",
-    "lib",
-];
+export const DIRECTORIES: string[] = ["middlewares", "services", "lib"];
 
 export const BASE_PACKAGES = ["express"];
 export const ADDITIONAL_PACKAGES = ["cors", "helmet", "express-rate-limit"];
