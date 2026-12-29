@@ -21,8 +21,9 @@ function drizzleBetterAuth({
 }: BetterAuthDrizzleParams) {
     const sqlDatabase = database as SQL_DATABASE;
     const provider = betterAuthDrizzleProvider[sqlDatabase];
+    const typescriptImport = language === "ts" ? "@/db" : "../db/index.js";
 
-    return `import { db } from "../db/index.js";
+    return `import { db } from "${typescriptImport}";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
@@ -38,8 +39,10 @@ export const auth = betterAuth({
 }
 
 function mongodbBetterAuth({ language, directory }: BetterAuthMongodbParams) {
-    return `import { betterAuth } from "better-auth";
-import { database } from "../db/index.js";
+    const typescriptImport = language === "ts" ? "@/db" : "../db/index.js";
+
+    return `import { database } from "${typescriptImport}";
+import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
 const db = await database();
