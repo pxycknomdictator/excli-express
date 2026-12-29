@@ -1,5 +1,10 @@
 import { join } from "node:path";
-import type { ProjectConfig, SQL_DATABASE } from "../types";
+import type {
+    BetterAuthDrizzleParams,
+    BetterAuthMongodbParams,
+    BetterAuthParams,
+    SQL_DATABASE,
+} from "../types";
 import { appendLanguageExtension, generateFile } from "../utils";
 
 const betterAuthDrizzleProvider = {
@@ -9,8 +14,12 @@ const betterAuthDrizzleProvider = {
     sqlite: "sqlite",
 };
 
-function drizzleBetterAuth(config: ProjectConfig) {
-    const sqlDatabase = config.database as SQL_DATABASE;
+function drizzleBetterAuth({
+    language,
+    directory,
+    database,
+}: BetterAuthDrizzleParams) {
+    const sqlDatabase = database as SQL_DATABASE;
     const provider = betterAuthDrizzleProvider[sqlDatabase];
 
     return `import { db } from "../db/index.js";
@@ -18,17 +27,17 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
 export const auth = betterAuth({
-    appName: "${config.directory ?? "better-express"}",
+    appName: "${directory ?? "better-express"}",
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
-    trustedOrigins: [process.env.CLIENT_ORIGIN ${config.language === "ts" ? "as string" : ""}],
+    trustedOrigins: [process.env.CLIENT_ORIGIN ${language === "ts" ? "as string" : ""}],
     emailAndPassword: { enabled: true },
     database: drizzleAdapter(db, { provider: "${provider}", usePlural: true }),
 });
 `;
 }
 
-function mongodbBetterAuth(config: ProjectConfig) {
+function mongodbBetterAuth({ language, directory }: BetterAuthMongodbParams) {
     return `import { betterAuth } from "better-auth";
 import { database } from "../db/index.js";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
@@ -36,27 +45,33 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 const db = await database();
 
 export const auth = betterAuth({
-    appName: "${config.directory ?? "better-express"}",
+    appName: "${directory ?? "better-express"}",
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
-    trustedOrigins: [process.env.CLIENT_ORIGIN ${config.language === "ts" ? "as string" : ""}],
+    trustedOrigins: [process.env.CLIENT_ORIGIN ${language === "ts" ? "as string" : ""}],
     emailAndPassword: { enabled: true },
     database: mongodbAdapter(db, { usePlural: true }),
 });
 `;
 }
 
-export async function setupBetterAuth(config: ProjectConfig) {
-    const authName = join(config.targetDir, "src", "lib", "auth");
-    const [authFile] = appendLanguageExtension(config.language, authName);
+export async function setupBetterAuth({
+    language,
+    directory,
+    database,
+    targetDir,
+    databaseOrm,
+}: BetterAuthParams) {
+    const authName = join(targetDir, "src", "lib", "auth");
+    const [authFile] = appendLanguageExtension(language, authName);
 
-    if (config.databaseOrm === "drizzle") {
-        const auth = drizzleBetterAuth(config);
+    if (databaseOrm === "drizzle") {
+        const auth = drizzleBetterAuth({ language, directory, database });
         await generateFile({ fileLocation: authFile!, fileContent: auth });
     }
 
-    if (config.databaseOrm === "native_driver") {
-        const auth = mongodbBetterAuth(config);
+    if (databaseOrm === "native_driver") {
+        const auth = mongodbBetterAuth({ language, directory });
         await generateFile({ fileLocation: authFile!, fileContent: auth });
     }
 }

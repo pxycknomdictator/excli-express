@@ -96,3 +96,18 @@ export type CollectPackagesParams = Pick<
     ProjectConfig,
     "devTools" | "language" | "mode" | "cache" | "auth" | "logger"
 >;
+
+export type BetterAuthDrizzleParams = Pick<
+    ProjectConfig,
+    "language" | "directory" | "database"
+>;
+
+export type BetterAuthMongodbParams = Pick<
+    ProjectConfig,
+    "language" | "directory"
+>;
+
+export type BetterAuthParams = Pick<
+    ProjectConfig,
+    "language" | "database" | "directory" | "targetDir" | "databaseOrm"
+>;
