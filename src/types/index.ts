@@ -23,7 +23,7 @@ export type INTERACTIVE_PROMPTS = {
     label: string;
     emoji: string;
     value: string;
-    hint?: string;
+    hint: string;
 };
 
 export type ProjectConfig = {
