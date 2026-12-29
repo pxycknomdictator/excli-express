@@ -111,3 +111,5 @@ export type BetterAuthParams = Pick<
     ProjectConfig,
     "language" | "database" | "directory" | "targetDir" | "databaseOrm"
 >;
+
+export type ClerkAuthParams = Pick<ProjectConfig, "language" | "targetDir">;
