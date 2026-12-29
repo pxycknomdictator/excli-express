@@ -19,18 +19,17 @@ export function authMiddleware(
         return res.status(401).json({ success: false, error: "Unauthorized" });
     }
 
+    req.user = {
+        id: userId,
+    };
+
     next();
 }
 `;
 }
 
 export async function setupClerk(config: ProjectConfig) {
-    const middlewareName = join(
-        config.targetDir,
-        "src",
-        "middlewares",
-        "auth.middleware",
-    );
+    const middlewareName = join(config.targetDir, "src", "middlewares", "auth");
     const [middlewareFile] = appendLanguageExtension(
         config.language,
         middlewareName,
