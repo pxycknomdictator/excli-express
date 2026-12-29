@@ -24,7 +24,6 @@ export type INTERACTIVE_PROMPTS = {
     emoji: string;
     value: string;
     hint?: string;
-    disabled?: boolean;
 };
 
 export type ProjectConfig = {
