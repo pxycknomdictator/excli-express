@@ -5,7 +5,7 @@ import type {
     Language,
     ProjectConfig,
 } from "../types";
-import { betterAuthAdapterSupport } from "../config";
+import { authLibraries, betterAuthAdapterSupport } from "../config";
 
 export async function makeDirectory(directoryPath: string) {
     try {
@@ -53,20 +53,9 @@ export function appendLanguageExtension(lang: Language, ...paths: string[]) {
 export function getAuthLibraryOptions(
     databaseOrm?: string,
 ): INTERACTIVE_PROMPTS[] {
-    return [
-        {
-            label: "Better Auth",
-            emoji: "🔒",
-            value: "better-auth",
-            disabled: !betterAuthAdapterSupport.includes(databaseOrm ?? ""),
-            hint: "Drizzle, Mongo native only",
-        },
-        {
-            label: "Clerk",
-            emoji: "🔑",
-            value: "clerk",
-            disabled: false,
-            hint: "Drop-in auth, zero hassle",
-        },
-    ];
+    return authLibraries.filter(
+        ({ value }) =>
+            value !== "better-auth" ||
+            betterAuthAdapterSupport.includes(databaseOrm ?? ""),
+    );
 }

@@ -1,11 +1,4 @@
-import {
-    text,
-    select,
-    multiselect,
-    isCancel,
-    confirm,
-    note,
-} from "@clack/prompts";
+import { text, select, multiselect, isCancel, confirm } from "@clack/prompts";
 import { generateOptions, getAuthLibraryOptions, terminate } from "../utils";
 import type {
     Cache,
@@ -153,26 +146,14 @@ export async function promptAuthLibraries(
 ): Promise<ProjectConfig["auth"]> {
     const options = generateOptions(getAuthLibraryOptions(databaseOrm));
 
-    while (true) {
-        const authLib = await select({
-            message: "Select your Authentication library:",
-            options,
-        });
+    const authLib = await select({
+        message: "Select your Authentication library:",
+        options,
+    });
 
-        if (isCancel(authLib)) terminate("Process cancelled ❌");
+    if (isCancel(authLib)) terminate("Process cancelled ❌");
 
-        const selected = options.find((o) => o.value === authLib);
-
-        if (selected?.disabled) {
-            note(
-                "Better Auth supports Drizzle and MongoDB native drivers",
-                "Invalid selection",
-            );
-            continue;
-        }
-
-        return authLib as ProjectConfig["auth"];
-    }
+    return authLib as ProjectConfig["auth"];
 }
 
 export async function promptWebServer(): Promise<ProjectConfig["webServer"]> {

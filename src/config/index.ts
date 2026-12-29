@@ -219,7 +219,7 @@ export const authLibraries: INTERACTIVE_PROMPTS[] = [
         label: "Better Auth",
         emoji: "🔒",
         value: "better-auth",
-        hint: "Drizzle, Mongo native only",
+        hint: "Drizzle or MongoDB native driver",
     },
     {
         label: "Clerk",
