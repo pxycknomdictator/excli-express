@@ -7,7 +7,10 @@ import type {
     ProjectConfig,
 } from "../types";
 
-function formatEnvWithComments(auth: ProjectConfig["auth"]): EnvFileReturnType {
+function formatEnvWithComments(
+    auth: ProjectConfig["auth"],
+    mode: ProjectConfig["mode"],
+): EnvFileReturnType {
     const envLines: string[] = [];
     const prodEnvLines: string[] = [];
 
@@ -15,6 +18,10 @@ function formatEnvWithComments(auth: ProjectConfig["auth"]): EnvFileReturnType {
     envLines.push(`NODE_ENV="${envConfig.NODE_ENV}"`);
     envLines.push(`PORT="${envConfig.PORT}"`);
     envLines.push(`CLIENT_ORIGIN="${envConfig.CLIENT_ORIGIN}"\n`);
+    if (mode === "production") {
+        envLines.push("# Argon2");
+        envLines.push(`ARGON2_SECRET="${envConfig.ARGON2_SECRET}"\n`);
+    }
 
     prodEnvLines.push("# Application Configuration");
     prodEnvLines.push(
@@ -22,6 +29,10 @@ function formatEnvWithComments(auth: ProjectConfig["auth"]): EnvFileReturnType {
     );
     prodEnvLines.push(`PORT="${envConfig.PORT}"`);
     prodEnvLines.push(`CLIENT_ORIGIN="${envConfig.CLIENT_ORIGIN}"\n`);
+    if (mode === "production") {
+        prodEnvLines.push("# Argon2");
+        prodEnvLines.push(`ARGON2_SECRET="${envConfig.ARGON2_SECRET}"\n`);
+    }
 
     if (auth === "better-auth") {
         envLines.push("# Better Auth");
@@ -58,7 +69,7 @@ function formatEnvWithComments(auth: ProjectConfig["auth"]): EnvFileReturnType {
 export async function setupEnv(config: ProjectConfig) {
     const { targetDir, auth, mode } = config;
 
-    const { envContent, prodEnvContent } = formatEnvWithComments(auth);
+    const { envContent, prodEnvContent } = formatEnvWithComments(auth, mode);
     try {
         const envLocation = join(targetDir, ".env");
         const prodEnvLocation = join(targetDir, ".env.production");

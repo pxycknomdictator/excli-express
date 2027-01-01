@@ -268,7 +268,12 @@ export const USES_OF_WEB_SERVER: INTERACTIVE_PROMPTS[] = [
 export const DIRECTORIES: string[] = ["middlewares", "services", "lib"];
 
 export const BASE_PACKAGES = ["express"];
-export const ADDITIONAL_PACKAGES = ["cors", "helmet", "express-rate-limit"];
+export const ADDITIONAL_PACKAGES = [
+    "argon2",
+    "cors",
+    "helmet",
+    "express-rate-limit",
+];
 
 export const TS_ADDITIONAL_PACKAGES = ["@types/cors"];
 export const TS_DEV_PACKAGES = [
@@ -290,6 +295,7 @@ export const envConfig = {
     NODE_ENV: "development",
     PORT: "3000",
     CLIENT_ORIGIN: "http://localhost:5173",
+    ARGON2_SECRET: crypto.randomBytes(32).toString("hex"),
     BETTER_AUTH_URL: "http://localhost:3000",
     BETTER_AUTH_SECRET: crypto.randomBytes(32).toString("base64"),
     CLERK_PUBLISHABLE_KEY: "<clerk-publishable-key>",

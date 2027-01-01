@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { log, spinner } from "@clack/prompts";
+import { setupPasswordHasher } from "../auth/password-hasher";
 import {
     createDirectoryStructure,
     setupDevTools,
@@ -15,6 +16,7 @@ async function setupProductionProject(config: ProjectConfig) {
         await Promise.all([
             setupProjectDirectories(config),
             setupDevTools(config),
+            setupPasswordHasher(config),
         ]);
     } catch (error) {
         throw new Error(`failed to setup production project: ${error}`);
