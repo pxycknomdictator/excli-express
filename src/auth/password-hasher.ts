@@ -7,20 +7,20 @@ export function setupArgon2(language: Language) {
         return `import os from "node:os";
 import * as argon2 from "argon2";
 
-class PasswordService {
-    argon2HashOptions = {
+class Passwords {
+    #argon2HashOptions = {
         type: argon2.argon2id,
         hashLength: 69,
         parallelism: os.cpus().length,
         memoryCost: 2 ** 16,
-        secret: this.getArgon2Key()
+        secret: this.#getArgon2Key()
     };
 
-    argon2VerifyOptions = {
-        secret: this.getArgon2Key()
+    #argon2VerifyOptions = {
+        secret: this.#getArgon2Key()
     };
 
-    getArgon2Key() {
+    #getArgon2Key() {
         const secretKey = process.env.ARGON2_SECRET;
         if (!secretKey) {
             throw new Error("ARGON2_SECRET environment variable is not set");
@@ -30,7 +30,7 @@ class PasswordService {
 
     async hash(password) {
         try {
-            const hashed = await argon2.hash(password, this.argon2HashOptions);
+            const hashed = await argon2.hash(password, this.#argon2HashOptions);
             return hashed;
         } catch (e) {
             const message = e instanceof Error ? e.message : String(e);
@@ -43,7 +43,7 @@ class PasswordService {
             const isMatch = await argon2.verify(
                 hash,
                 password,
-                this.argon2VerifyOptions
+                this.#argon2VerifyOptions
             );
             return isMatch;
         } catch (e) {
@@ -53,7 +53,7 @@ class PasswordService {
     }
 }
 
-export const passwordService = new PasswordService();
+export const passwords = new Passwords();
 `;
     }
 
@@ -65,7 +65,7 @@ type VerifyPasswordParams = {
     password: string;
 };
 
-class PasswordService {
+class Passwords {
     private readonly argon2HashOptions: argon2.HashOptions = {
         type: argon2.argon2id,
         hashLength: 69,
@@ -114,7 +114,7 @@ class PasswordService {
     }
 }
 
-export const passwordService = new PasswordService();
+export const passwords = new Passwords();
 `;
 }
 
